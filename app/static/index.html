@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy Auto-Dialogue in IELTS</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">EA</div>
+        <div>
+          <h1>Easy Auto-Dialogue</h1>
+          <p class="brand-sub">in IELTS • 24/7 口语智能体</p>
+        </div>
+      </div>
+
+      <div class="status-card" id="statusCard">
+        <div class="status-row">
+          <span class="dot dot-online" id="statusDot"></span>
+          <span id="statusModeText">正在连接...</span>
+        </div>
+        <div class="status-meta" id="statusModelText">—</div>
+        <div class="status-meta" id="statusQuotaText">今日请求: —</div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-view="practice">🎙️ 口语对练</button>
+        <button class="nav-btn" data-view="replay">🔁 对话回放</button>
+        <button class="nav-btn" data-view="analytics">📈 成长与记录</button>
+        <button class="nav-btn" data-view="vocab">📚 地道表达本</button>
+        <button class="nav-btn" data-view="settings">⚙️ API 与设置</button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">
+          <span>最近练习</span>
+          <button class="btn-link" id="newPracticeQuickBtn">+ 新建</button>
+        </div>
+        <div class="recent-list" id="recentSessionsList">
+          <div class="empty-hint">暂无练习记录</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <!-- View 1: Practice Studio -->
+      <section class="view active" id="view-practice">
+        <div class="setup-panel" id="setupPanel">
+          <div class="hero-banner">
+            <div>
+              <span class="badge">24/7 Always-Online Examiner &amp; Daily Companion</span>
+              <h2>开始一场雅思口语练习或日常英文闲聊</h2>
+              <p>内置 200+ 开源雅思语料库，支持 Part 1–3 全真模考、快捷键一键日常闲聊、按日期回放与每轮 Band 8.0+ 最佳答案对照。</p>
+            </div>
+          </div>
+
+          <div class="setup-grid">
+            <div class="form-group">
+              <label>练习模式</label>
+              <div class="mode-cards" id="modeCards">
+                <button type="button" class="mode-card active" data-mode="full_mock">
+                  <strong>全真模考</strong>
+                  <span>Part 1 → 2 → 3 完整流程</span>
+                </button>
+                <button type="button" class="mode-card" data-mode="casual">
+                  <strong>💬 日常闲聊陪伴</strong>
+                  <span>非考试！聊聊在干嘛、心情如何</span>
+                </button>
+                <button type="button" class="mode-card" data-mode="part1">
+                  <strong>Part 1 专项</strong>
+                  <span>日常高频快问快答</span>
+                </button>
+                <button type="button" class="mode-card" data-mode="part2">
+                  <strong>Part 2 话题卡</strong>
+                  <span>1分钟准备 + 2分钟独白</span>
+                </button>
+                <button type="button" class="mode-card" data-mode="part3">
+                  <strong>Part 3 深度讨论</strong>
+                  <span>抽象观点与逻辑追问</span>
+                </button>
+                <button type="button" class="mode-card" data-mode="free">
+                  <strong>自由陪练</strong>
+                  <span>每日口语热身与纠错</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="topicSelect">选择开源语料话题</label>
+                <select id="topicSelect">
+                  <option value="random">🎲 随机抽题（模拟真实考场）</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="styleSelect">考官风格</label>
+                <select id="styleSelect">
+                  <option value="friendly">英式温和考官 (Friendly British)</option>
+                  <option value="strict">官方严格考官 (Strict Official)</option>
+                  <option value="bilingual_coach">中英双语私教 (Bilingual Coach)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="targetBandSelect">目标分数</label>
+                <select id="targetBandSelect">
+                  <option value="6.0">Band 6.0</option>
+                  <option value="6.5">Band 6.5</option>
+                  <option value="7.0" selected>Band 7.0</option>
+                  <option value="7.5">Band 7.5</option>
+                  <option value="8.0">Band 8.0</option>
+                  <option value="8.5">Band 8.5</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row align-center">
+              <label class="checkbox-label">
+                <input type="checkbox" id="inlineCoachingCheck" checked />
+                <span>开启每轮实时润色与最佳答案生成（回放时可直接对照 Band 8.0+ 范例）</span>
+              </label>
+              <button class="btn-primary btn-lg" id="startSessionBtn">🚀 开始对话</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Session Workspace -->
+        <div class="session-workspace hidden" id="sessionWorkspace">
+          <header class="workspace-header">
+            <div class="workspace-title">
+              <button class="btn-ghost" id="backToSetupBtn">← 新练习</button>
+              <div>
+                <h3 id="activeTopicTitle">Topic Title</h3>
+                <span class="sub-meta" id="activeSessionMeta">Full Mock • Target 7.0</span>
+              </div>
+            </div>
+
+            <div class="part-switcher" id="partSwitcher">
+              <button class="part-pill active" data-part="1">Part 1</button>
+              <button class="part-pill" data-part="2">Part 2</button>
+              <button class="part-pill" data-part="3">Part 3</button>
+            </div>
+
+            <div class="workspace-actions">
+              <label class="mini-toggle" title="回复后自动朗读">
+                <input type="checkbox" id="autoTtsToggle" checked />
+                <span>🔊 自动朗读</span>
+              </label>
+              <select id="voiceEngineSelect" class="mini-select" title="选择语音引擎">
+                <option value="browser">浏览器免费语音</option>
+                <option value="api">OpenAI Whisper/TTS API</option>
+              </select>
+              <button class="btn-ghost" id="openTodayReplayBtn">🔁 今日回放</button>
+              <button class="btn-accent" id="evaluateBtn">📊 结束并评分</button>
+            </div>
+          </header>
+
+          <!-- Part 2 Cue Card & Timer Panel -->
+          <div class="cue-card-panel hidden" id="cueCardPanel">
+            <div class="cue-card-left">
+              <div class="cue-badge">Part 2 Cue Card</div>
+              <h4 id="cueCardPrompt">Describe ...</h4>
+              <ul id="cueCardBullets"></ul>
+            </div>
+            <div class="cue-card-right">
+              <div class="timer-box">
+                <div class="timer-label" id="timerLabel">1 分钟准备倒计时</div>
+                <div class="timer-display" id="timerDisplay">01:00</div>
+                <div class="timer-controls">
+                  <button class="btn-sm" id="prepTimerBtn">⏱️ 1m 准备</button>
+                  <button class="btn-sm" id="speakTimerBtn">🎤 2m 独白</button>
+                  <button class="btn-sm btn-ghost" id="resetTimerBtn">重置</button>
+                </div>
+              </div>
+              <textarea id="cueNotes" rows="3" placeholder="1分钟准备草稿区：记下 4-6 个关键词（Who / When / Details / Feelings）..."></textarea>
+            </div>
+          </div>
+
+          <!-- Chat Transcript -->
+          <div class="chat-stream" id="chatStream"></div>
+
+          <!-- Evaluation Report Container -->
+          <div class="report-panel hidden" id="reportPanel"></div>
+
+          <!-- Voice & Text Input Dock -->
+          <div class="input-dock">
+            <button class="mic-btn" id="micBtn" title="点击开始/停止语音输入">
+              <span class="mic-icon">🎙️</span>
+              <span class="mic-label" id="micLabel">点击说话</span>
+            </button>
+            <div class="input-wrapper">
+              <textarea id="answerInput" rows="2" placeholder="点击左侧麦克风直接说英语，或在此输入你的回答（Enter 发送，Shift+Enter 换行）..."></textarea>
+              <div class="input-footer">
+                <span id="liveSpeechStatus" class="speech-hint">就绪：支持实时语音转文字（推荐 Chrome / Edge）或文字输入</span>
+                <button class="btn-primary" id="sendAnswerBtn">发送回答 ↵</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Date-Grouped Conversation Replay & Best Answers -->
+      <section class="view" id="view-replay">
+        <div class="view-header">
+          <div>
+            <h2>🔁 每日对话回放与最佳答案</h2>
+            <span class="sub-meta">按日期查看今天及历史每一场对话，对比你的原话与 Band 8.0+ 最佳答案并支持顺序语音回放</span>
+          </div>
+          <div class="replay-toolbar">
+            <input type="date" id="replayDatePicker" />
+            <select id="replayRateSelect" class="mini-select" title="语音回放语速">
+              <option value="0.85">0.85x 慢速跟读</option>
+              <option value="1.0" selected>1.0x 标准语速</option>
+              <option value="1.15">1.15x 流畅语速</option>
+            </select>
+            <button class="btn-ghost" id="stopReplayAudioBtn">⏹ 停止朗读</button>
+          </div>
+        </div>
+
+        <div class="date-pills" id="replayDatePills"></div>
+        <div id="replaySessionsContainer">
+          <div class="empty-hint">正在加载今日对话回放...</div>
+        </div>
+      </section>
+
+      <!-- View 3: Progress & History -->
+      <section class="view" id="view-analytics">
+        <div class="view-header">
+          <h2>📈 成长趋势与练习记录</h2>
+          <button class="btn-ghost" id="refreshAnalyticsBtn">🔄 刷新数据</button>
+        </div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="card">
+          <h3>雅思四维分数走势</h3>
+          <div id="trendChartContainer" class="chart-container"></div>
+        </div>
+        <div class="card">
+          <h3>历史会话列表</h3>
+          <div id="historyTableContainer"></div>
+        </div>
+      </section>
+
+      <!-- View 4: Vocabulary Notebook -->
+      <section class="view" id="view-vocab">
+        <div class="view-header">
+          <h2>📚 高分地道表达本</h2>
+          <div class="header-actions">
+            <label class="checkbox-label">
+              <input type="checkbox" id="onlyUnmasteredCheck" />
+              <span>仅看未掌握</span>
+            </label>
+          </div>
+        </div>
+        <div class="card add-vocab-form">
+          <input type="text" id="vocabExprInput" placeholder="高分表达/搭配（如 strike a balance）" />
+          <input type="text" id="vocabMeaningInput" placeholder="中文释义" />
+          <input type="text" id="vocabExampleInput" placeholder="例句（可选）" />
+          <button class="btn-primary" id="addVocabBtn">+ 添加</button>
+        </div>
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </section>
+
+      <!-- View 5: Settings, Storage, Desktop Hotkey & Corpus -->
+      <section class="view" id="view-settings">
+        <div class="view-header">
+          <h2>⚙️ API、数据目录、快捷键与开源语料库设置</h2>
+          <span class="sub-meta">所有配置持久化保存在本地，重启程序不丢失</span>
+        </div>
+
+        <!-- API Provider Presets -->
+        <div class="card">
+          <h3>1. 快速选择主流大模型 API（OpenAI 兼容格式）</h3>
+          <div class="preset-chips" id="presetChips"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cfgBaseUrl">LLM Base URL</label>
+              <input type="text" id="cfgBaseUrl" placeholder="https://api.openai.com/v1" />
+            </div>
+            <div class="form-group">
+              <label for="cfgModel">模型名称 (Model)</label>
+              <input type="text" id="cfgModel" placeholder="gpt-4o-mini / deepseek-chat / qwen-plus" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cfgApiKey">LLM API Key <span id="cfgKeyStatus" class="hint-inline"></span></label>
+              <input type="password" id="cfgApiKey" placeholder="sk-...（留空则保持原 Key 或使用 Demo 模式）" />
+            </div>
+            <div class="form-group">
+              <label for="cfgDailyLimit">每日请求上限（防 24/7 费用失控）</label>
+              <input type="number" id="cfgDailyLimit" min="10" max="10000" value="300" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cfgTtsVoice">OpenAI TTS 考官音色（可选）</label>
+              <select id="cfgTtsVoice">
+                <option value="fable">fable（英式考官质感，推荐）</option>
+                <option value="alloy">alloy（中性清晰）</option>
+                <option value="nova">nova（自然女声）</option>
+                <option value="onyx">onyx（沉稳男声）</option>
+                <option value="shimmer">shimmer（明亮女声）</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cfgAccessToken">访问口令 ACCESS_TOKEN（若后端启用了鉴权）</label>
+              <input type="password" id="cfgAccessToken" placeholder="仅保存在本浏览器 localStorage" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="cfgDemoMode" />
+              <span>强制开启离线 Demo 模式（不消耗任何 API 额度，用于离线体验）</span>
+            </label>
+          </div>
+
+          <div class="settings-actions">
+            <button class="btn-primary" id="saveConfigBtn">💾 保存 API 配置</button>
+            <button class="btn-accent" id="testConfigBtn">🔌 测试 API 连通性</button>
+            <span id="configFeedback" class="feedback-msg"></span>
+          </div>
+        </div>
+
+        <!-- Windows Desktop Autostart & Global Hotkey -->
+        <div class="card">
+          <h3>2. 🖥️ Windows 桌面后台、开机自启与日常闲聊快捷键</h3>
+          <div class="form-row align-center">
+            <label class="checkbox-label">
+              <input type="checkbox" id="cfgAutostart" />
+              <span>开机自动在后台静默启动（写入当前用户 Windows 启动项，无需管理员权限）</span>
+            </label>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cfgHotkey">全局唤醒快捷键（在任何软件界面按下，立刻弹出日常英文闲聊小窗）</label>
+              <input type="text" id="cfgHotkey" placeholder="Ctrl+Alt+Space" />
+            </div>
+          </div>
+          <div class="preset-chips" style="margin-top:10px;">
+            <button type="button" class="preset-chip hotkey-preset" data-hotkey="Ctrl+Alt+Space">Ctrl+Alt+Space (推荐)</button>
+            <button type="button" class="preset-chip hotkey-preset" data-hotkey="Alt+Q">Alt+Q</button>
+            <button type="button" class="preset-chip hotkey-preset" data-hotkey="Ctrl+Shift+Y">Ctrl+Shift+Y</button>
+            <button type="button" class="preset-chip hotkey-preset" data-hotkey="F9">F9</button>
+          </div>
+          <div class="settings-actions">
+            <button class="btn-primary" id="saveDesktopBtn">💾 保存桌面与快捷键设置</button>
+            <span id="desktopFeedback" class="feedback-msg"></span>
+          </div>
+        </div>
+
+        <!-- Custom Data Storage Directory -->
+        <div class="card">
+          <h3>3. 📁 数据存放位置管理（支持迁移至任意磁盘 / 同步盘）</h3>
+          <div class="sub-meta" id="storageMetaInfo" style="margin-bottom:10px;">正在读取当前数据目录...</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cfgDataDir">当前 / 目标数据存放路径</label>
+              <input type="text" id="cfgDataDir" placeholder="例如 D:\IELTS_Data" />
+            </div>
+          </div>
+          <div class="form-row align-center">
+            <label class="checkbox-label">
+              <input type="checkbox" id="cfgCopyExisting" checked />
+              <span>自动将现有对话记录、词汇本与自定义语料库安全复制到新目录（原文件保留备份）</span>
+            </label>
+          </div>
+          <div class="settings-actions">
+            <button class="btn-ghost" id="pickFolderBtn">📂 选择文件夹</button>
+            <button class="btn-primary" id="applyStorageBtn">💾 更改并应用目录</button>
+            <button class="btn-ghost" id="openFolderBtn">🗂️ 打开当前目录</button>
+            <span id="storageFeedback" class="feedback-msg"></span>
+          </div>
+        </div>
+
+        <!-- Open-Source Corpus Manager -->
+        <div class="card">
+          <h3>4. 📖 开源雅思口语语料库管理</h3>
+          <div class="sub-meta" id="corpusStatsSummary" style="margin-bottom:12px;">正在统计开源语料库...</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="corpusFileInput">上传本地开源语料文件（支持 JSON / JSONL，兼容 Hugging Face &amp; GitHub 雅思题库格式）</label>
+              <input type="file" id="corpusFileInput" accept=".json,.jsonl" />
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+              <button class="btn-primary" id="uploadCorpusBtn">📤 导入本地语料</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="corpusUrlInput">或粘贴开源语料 Raw JSON 链接一键同步（如 GitHub Raw / Hugging Face JSON）</label>
+              <input type="text" id="corpusUrlInput" placeholder="https://raw.githubusercontent.com/.../ielts.json" />
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+              <button class="btn-accent" id="syncCorpusUrlBtn">🌐 从链接同步</button>
+            </div>
+          </div>
+          <div id="corpusFeedback" class="feedback-msg" style="margin-top:10px;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

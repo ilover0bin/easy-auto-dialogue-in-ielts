@@ -1,0 +1,12 @@
+services:
+  ielts-agent:
+    build: .
+    container_name: easy-auto-dialogue-in-ielts
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs

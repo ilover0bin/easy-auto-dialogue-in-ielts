@@ -1,0 +1,729 @@
+{
+  "metadata": {
+    "name": "Open IELTS Speaking Corpus (Community Standard Schema)",
+    "version": "2026.1",
+    "license": "CC-BY-4.0 / Open Educational Corpus",
+    "compatible_sources": [
+      "https://huggingface.co/datasets/qwertyuiopasdfg/IELTs-Speaking-answer",
+      "https://github.com/1599570912/IELTS-Speaking-AI",
+      "https://github.com/LuchoBazz/ielts-ai-dataset"
+    ]
+  },
+  "topics": [
+    {
+      "id": "tech-daily-life",
+      "title": "Technology & Digital Habits",
+      "title_zh": "科技与数字生活",
+      "category": "Technology",
+      "difficulty": "Band 6.5–8.0",
+      "part1_questions": [
+        "Do you use your smartphone more for work/study or for entertainment?",
+        "What kind of apps do you find most useful in your daily routine?",
+        "Have you ever tried taking a break from social media or digital devices?",
+        "Do you prefer reading on a screen or reading printed books?",
+        "How often do you buy new electronic gadgets?",
+        "Do you think people rely too much on computers nowadays?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe a piece of technology (not a phone) that you find very useful in your daily life.",
+        "bullets": [
+          "What this piece of technology is",
+          "When and how you started using it",
+          "How it helps you in your work, study, or daily life",
+          "And explain how you would feel if you could no longer use it."
+        ]
+      },
+      "part3_questions": [
+        "How has automation and artificial intelligence changed the way people work in your country?",
+        "Do you think older generations struggle more with rapid technological change, and why?",
+        "Should governments regulate how much time children spend on screens, or is that purely a parental responsibility?",
+        "In the future, do you think technology will bring people closer together or make society more isolated?"
+      ],
+      "sample_expressions": [
+        "indispensable part of my daily routine",
+        "streamline my workflow",
+        "a double-edged sword",
+        "digital detox"
+      ]
+    },
+    {
+      "id": "hometown-city",
+      "title": "Hometown & Urban Living",
+      "title_zh": "家乡与城市生活",
+      "category": "Places",
+      "difficulty": "Band 6.0–7.5",
+      "part1_questions": [
+        "Where are you from, and what do you like most about your hometown?",
+        "Has your hometown changed much since you were a child?",
+        "Do you prefer living in a big bustling city or a quiet small town?",
+        "What is the public transport like in the place where you currently live?",
+        "Are there many parks or green spaces in your neighbourhood?",
+        "Would you like to live in your hometown in the future?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe a quiet place you like to go to relax or concentrate.",
+        "bullets": [
+          "Where this place is located",
+          "How often you go there",
+          "What you usually do when you are there",
+          "And explain why you find this place so peaceful or appealing."
+        ]
+      },
+      "part3_questions": [
+        "Why do so many young people choose to move from rural areas to megacities?",
+        "What are the biggest challenges cities face as their populations continue to grow?",
+        "Do you think urban planners pay enough attention to green spaces and public parks?",
+        "How can traditional architecture be preserved while still modernizing a city?"
+      ],
+      "sample_expressions": [
+        "bustling metropolis",
+        "escape the hustle and bustle",
+        "rapid urbanization",
+        "well-connected public transit"
+      ]
+    },
+    {
+      "id": "work-study-career",
+      "title": "Work, Study & Ambitions",
+      "title_zh": "学习、工作与职业规划",
+      "category": "Work & Study",
+      "difficulty": "Band 6.5–8.0",
+      "part1_questions": [
+        "Do you work or are you a student right now?",
+        "What do you find most challenging about your current job or major?",
+        "Are you more productive in the morning or late at night?",
+        "Do you prefer working independently or as part of a team?",
+        "What kind of job would you like to do in five years' time?",
+        "Do you enjoy learning new skills outside of work or school?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe a skill you learned that took a long time to master.",
+        "bullets": [
+          "What the skill is",
+          "Why you decided to learn it",
+          "How you practiced and overcame difficulties",
+          "And explain how mastering this skill has benefited you."
+        ]
+      },
+      "part3_questions": [
+        "Do you think university degrees are still as valuable today as they were twenty years ago?",
+        "What qualities make a good leader in a modern workplace?",
+        "How important is work-life balance, and why do some people struggle to achieve it?",
+        "Should companies invest more in retraining existing employees rather than hiring new ones?"
+      ],
+      "sample_expressions": [
+        "steep learning curve",
+        "strike a healthy work-life balance",
+        "transferable skills",
+        "sense of accomplishment"
+      ]
+    },
+    {
+      "id": "travel-culture",
+      "title": "Travel, Culture & Exploration",
+      "title_zh": "旅行与跨文化体验",
+      "category": "Travel",
+      "difficulty": "Band 6.5–8.0",
+      "part1_questions": [
+        "Do you enjoy travelling to new places during your holidays?",
+        "When you travel, do you prefer planning every detail or being spontaneous?",
+        "What kind of souvenirs do you usually buy when visiting another city?",
+        "Would you rather travel alone or with a group of friends?",
+        "What is the most memorable city you have ever visited?",
+        "Do you prefer short weekend getaways or long international trips?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe an unforgettable trip you took that broadened your horizons.",
+        "bullets": [
+          "Where you went and who you went with",
+          "What you did and saw during the trip",
+          "Whether anything unexpected happened",
+          "And explain why this journey left such a lasting impression on you."
+        ]
+      },
+      "part3_questions": [
+        "What are the positive and negative impacts of mass tourism on local communities?",
+        "Do you think virtual reality could ever replace real-world travel?",
+        "Why is it important for travellers to respect local customs and traditions?",
+        "How has international travel influenced people's understanding of global issues?"
+      ],
+      "sample_expressions": [
+        "broaden one's horizons",
+        "off the beaten track",
+        "immerse oneself in local culture",
+        "sustainable tourism"
+      ]
+    },
+    {
+      "id": "people-mentors",
+      "title": "Inspiring People & Relationships",
+      "title_zh": "榜样人物与人际关系",
+      "category": "People",
+      "difficulty": "Band 6.0–7.5",
+      "part1_questions": [
+        "Do you find it easy to make new friends?",
+        "How do you usually stay in touch with friends who live far away?",
+        "Did you have a favourite teacher when you were in high school?",
+        "Who do you usually turn to when you need important advice?",
+        "Do you prefer having a few close friends or a large social circle?",
+        "What qualities do you value most in a friend?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe a person you know who has had a strong positive influence on your life.",
+        "bullets": [
+          "Who this person is and how you know them",
+          "What kind of personality they have",
+          "What specific thing they did or taught you",
+          "And explain why you admire and respect this person."
+        ]
+      },
+      "part3_questions": [
+        "In what ways do role models today differ from role models in the past?",
+        "Do celebrities have a moral responsibility to set a good example for young people?",
+        "How do family relationships change as children grow into adults?",
+        "Why do some people maintain lifelong friendships while others drift apart?"
+      ],
+      "sample_expressions": [
+        "lead by example",
+        "drift apart over time",
+        "dependable and down-to-earth",
+        "leave a lasting impression"
+      ]
+    },
+    {
+      "id": "environment-lifestyle",
+      "title": "Environment & Sustainable Living",
+      "title_zh": "环境保护与可持续生活",
+      "category": "Environment",
+      "difficulty": "Band 7.0–8.5",
+      "part1_questions": [
+        "Do you try to recycle or reduce plastic waste in your daily life?",
+        "What is the weather like in your city throughout the year?",
+        "Do you enjoy spending time outdoors in nature?",
+        "Have you noticed any changes in the local climate over the past few years?",
+        "Do you prefer sunny weather or rainy days?",
+        "Are people in your area generally environmentally conscious?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe an environmental problem in your area or country that concerns you.",
+        "bullets": [
+          "What the environmental problem is",
+          "What causes this problem",
+          "How it affects people's daily lives",
+          "And explain what solutions you think could effectively address it."
+        ]
+      },
+      "part3_questions": [
+        "Who bears greater responsibility for tackling climate change: individuals, corporations, or governments?",
+        "Why do some people hesitate to adopt eco-friendly habits even when they know the benefits?",
+        "Can economic growth and environmental protection truly go hand in hand?",
+        "How might renewable energy reshape global politics and economies in the coming decades?"
+      ],
+      "sample_expressions": [
+        "reduce one's carbon footprint",
+        "go hand in hand",
+        "pressing environmental issue",
+        "eco-conscious consumers"
+      ]
+    },
+    {
+      "id": "health-sports",
+      "title": "Health, Fitness & Wellbeing",
+      "title_zh": "健康运动与心理平衡",
+      "category": "Health",
+      "difficulty": "Band 6.0–7.5",
+      "part1_questions": [
+        "What do you usually do to stay fit and healthy?",
+        "Did you play any sports when you were growing up?",
+        "Do you think you get enough sleep on weekdays?",
+        "How do you usually unwind after a stressful day?",
+        "Do you prefer exercising indoors at a gym or outdoors?",
+        "Has your attitude toward health changed as you've gotten older?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe a healthy habit you have developed or would like to develop.",
+        "bullets": [
+          "What the habit is",
+          "How you started or plan to start it",
+          "What makes it challenging to stick to",
+          "And explain how this habit improves your physical or mental wellbeing."
+        ]
+      },
+      "part3_questions": [
+        "Why has mental health become a much more widely discussed topic in recent years?",
+        "Should governments impose higher taxes on sugary drinks and junk food?",
+        "How do modern sedentary lifestyles affect public healthcare systems?",
+        "Do you think competitive sports teach children more positive or negative values?"
+      ],
+      "sample_expressions": [
+        "sedentary lifestyle",
+        "blow off steam",
+        "stick to a routine",
+        "physical and mental wellbeing"
+      ]
+    },
+    {
+      "id": "food-cooking",
+      "title": "Food, Cooking & Dining Out",
+      "title_zh": "饮食文化与烹饪体验",
+      "category": "Daily Life",
+      "difficulty": "Band 6.0–7.5",
+      "part1_questions": [
+        "Do you enjoy cooking at home or do you prefer eating out?",
+        "What is a traditional dish from your hometown that you would recommend?",
+        "Do you usually eat breakfast every morning?",
+        "Are you willing to try unfamiliar cuisines from other countries?",
+        "Has your diet changed much compared to when you were a child?",
+        "Do you prefer sweet snacks or savoury food?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe a special meal you had with friends or family that you really enjoyed.",
+        "bullets": [
+          "When and where you had this meal",
+          "Who you shared it with",
+          "What food and drinks were served",
+          "And explain why this meal was so memorable for you."
+        ]
+      },
+      "part3_questions": [
+        "Why has food delivery become so popular in modern cities, and what are its drawbacks?",
+        "Do you think globalization is making local food cultures disappear?",
+        "How can schools encourage children to develop healthier eating habits?",
+        "Why do people often celebrate important life events with a big meal?"
+      ],
+      "sample_expressions": [
+        "mouth-watering local delicacy",
+        "home-cooked comfort food",
+        "culinary heritage",
+        "grab a quick bite"
+      ]
+    },
+    {
+      "id": "media-movies-books",
+      "title": "Movies, Books & Media",
+      "title_zh": "影视、阅读与媒体传播",
+      "category": "Media & Arts",
+      "difficulty": "Band 6.5–8.0",
+      "part1_questions": [
+        "What kind of movies or TV series do you enjoy watching?",
+        "Do you prefer watching films in a cinema or streaming them at home?",
+        "How do you usually keep up with current news?",
+        "Did you read many books when you were a child?",
+        "Do you listen to podcasts or audiobooks while commuting?",
+        "Have you ever watched a movie that changed your perspective on something?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe a book, movie, or documentary that made a strong impression on you.",
+        "bullets": [
+          "What it was called and what it was about",
+          "When and where you read or watched it",
+          "What part of it stood out the most",
+          "And explain why it had such a strong impact on you."
+        ]
+      },
+      "part3_questions": [
+        "How has short-form video changed people's attention spans and reading habits?",
+        "Should news organizations prioritize speed or accuracy in the digital age?",
+        "Why do some people prefer fiction while others prefer non-fiction and documentaries?",
+        "How can individuals distinguish reliable information from misinformation online?"
+      ],
+      "sample_expressions": [
+        "thought-provoking storyline",
+        "binge-watch a series",
+        "short attention span",
+        "verify sources critically"
+      ]
+    },
+    {
+      "id": "music-arts",
+      "title": "Music, Art & Creativity",
+      "title_zh": "音乐、艺术与创造力",
+      "category": "Media & Arts",
+      "difficulty": "Band 6.5–8.0",
+      "part1_questions": [
+        "What genres of music do you usually listen to?",
+        "Do you like listening to music while studying or working?",
+        "Have you ever learned to play a musical instrument?",
+        "Do you enjoy visiting art galleries or museums?",
+        "Have you ever been to a live concert or music festival?",
+        "Do you think music can quickly change a person's mood?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe a song or piece of music that means a lot to you.",
+        "bullets": [
+          "What the song or piece of music is",
+          "When you first heard it",
+          "What memories or emotions it brings back",
+          "And explain why this piece of music is special to you."
+        ]
+      },
+      "part3_questions": [
+        "Should governments provide funding for public art projects and museums?",
+        "Do you think AI-generated music and art can ever have the same emotional value as human art?",
+        "Why is art education often neglected in schools compared to science and math?",
+        "How does traditional music help preserve a nation's cultural identity?"
+      ],
+      "sample_expressions": [
+        "evoke strong emotions",
+        "uplifting melody",
+        "creative outlet",
+        "cultural heritage"
+      ]
+    },
+    {
+      "id": "shopping-money",
+      "title": "Shopping, Money & Consumerism",
+      "title_zh": "购物、消费观与理财",
+      "category": "Society",
+      "difficulty": "Band 6.0–7.5",
+      "part1_questions": [
+        "Do you prefer shopping online or visiting physical stores?",
+        "Are you an impulsive buyer or do you compare prices carefully?",
+        "What is the most useful thing you bought recently?",
+        "Do you usually pay by cash, card, or mobile payment?",
+        "Do you enjoy shopping during big holiday sales?",
+        "Were you taught how to save money when you were young?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe something you bought that you were very satisfied with.",
+        "bullets": [
+          "What the item was and where you bought it",
+          "Why you decided to buy it",
+          "How much it cost or whether it was good value for money",
+          "And explain why you are so pleased with this purchase."
+        ]
+      },
+      "part3_questions": [
+        "Why do advertisements have such a strong influence on consumer behaviour?",
+        "Do you think a cashless society has more advantages or disadvantages?",
+        "Should financial literacy be a compulsory subject in secondary schools?",
+        "How does overconsumption affect both personal happiness and the environment?"
+      ],
+      "sample_expressions": [
+        "value for money",
+        "impulse purchase",
+        "financial literacy",
+        "cashless society"
+      ]
+    },
+    {
+      "id": "education-learning",
+      "title": "Education & Lifelong Learning",
+      "title_zh": "教育方式与终身学习",
+      "category": "Work & Study",
+      "difficulty": "Band 6.5–8.0",
+      "part1_questions": [
+        "What was your favourite subject in school?",
+        "Do you prefer studying alone in silence or with classmates?",
+        "Have you ever taken an online course?",
+        "What foreign languages would you like to learn besides English?",
+        "How do you usually prepare for an important exam?",
+        "Do you think memorizing facts is still useful today?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe an interesting class, workshop, or online course you attended.",
+        "bullets": [
+          "What the course was about",
+          "Who taught it and how it was delivered",
+          "What you learned from it",
+          "And explain why you found it so engaging and worthwhile."
+        ]
+      },
+      "part3_questions": [
+        "Will online education eventually replace traditional classroom learning?",
+        "What are the pros and cons of standardized testing in schools?",
+        "Why is lifelong learning becoming essential in the modern job market?",
+        "How can teachers better nurture critical thinking rather than rote memorization?"
+      ],
+      "sample_expressions": [
+        "rote memorization",
+        "critical thinking skills",
+        "hands-on experience",
+        "lifelong learner"
+      ]
+    },
+    {
+      "id": "time-routines",
+      "title": "Time Management & Daily Routines",
+      "title_zh": "时间管理与日常作息",
+      "category": "Daily Life",
+      "difficulty": "Band 6.0–7.5",
+      "part1_questions": [
+        "What does a typical weekday look like for you?",
+        "Are you usually punctual or do you sometimes run late?",
+        "How do you organize your daily tasks and deadlines?",
+        "What part of the day do you enjoy the most?",
+        "Do you ever feel like there aren't enough hours in the day?",
+        "How do your weekends differ from your weekdays?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe a time when you were very busy and had to manage your time carefully.",
+        "bullets": [
+          "When this period happened",
+          "Why you were so busy",
+          "How you managed your schedule and stayed focused",
+          "And explain how you felt once everything was completed."
+        ]
+      },
+      "part3_questions": [
+        "Why do so many people struggle with procrastination despite knowing its consequences?",
+        "Do you think modern life is more stressful and fast-paced than in the past?",
+        "Is strict scheduling good for creativity, or do people need unstructured free time?",
+        "How do attitudes toward punctuality vary across different cultures?"
+      ],
+      "sample_expressions": [
+        "juggle multiple responsibilities",
+        "beat procrastination",
+        "fast-paced lifestyle",
+        "set clear priorities"
+      ]
+    },
+    {
+      "id": "events-celebrations",
+      "title": "Festivals, Traditions & Events",
+      "title_zh": "传统节日与重要活动",
+      "category": "Events",
+      "difficulty": "Band 6.0–7.5",
+      "part1_questions": [
+        "What is your favourite traditional festival in your country?",
+        "How do you usually celebrate your birthday?",
+        "Do you enjoy attending large public events or celebrations?",
+        "What kind of gifts do people typically exchange during holidays?",
+        "Do you think traditional festivals are as popular with young people today?",
+        "Do you like hosting guests at your home?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe an important celebration or event you attended recently.",
+        "bullets": [
+          "What the event was and why it was held",
+          "Who was there with you",
+          "What activities took place",
+          "And explain why you enjoyed or remembered this occasion."
+        ]
+      },
+      "part3_questions": [
+        "Why do societies continue to celebrate ancient traditions in the modern world?",
+        "Have major holidays become too commercialized in recent decades?",
+        "What role do national festivals play in strengthening community bonds?",
+        "Should countries adopt international holidays from other cultures?"
+      ],
+      "sample_expressions": [
+        "festive atmosphere",
+        "overly commercialized",
+        "strengthen family bonds",
+        "pass down traditions"
+      ]
+    },
+    {
+      "id": "architecture-history",
+      "title": "History, Landmarks & Heritage",
+      "title_zh": "历史遗迹与人文建筑",
+      "category": "Places",
+      "difficulty": "Band 7.0–8.5",
+      "part1_questions": [
+        "Did you enjoy studying history at school?",
+        "Are there any famous historical buildings near where you live?",
+        "Do you like visiting historical sites when you travel?",
+        "Have you ever watched a historical drama or documentary?",
+        "Do you think learning local history is important for children?",
+        "What historical period would you love to visit if time travel existed?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe an old building or historical landmark that you find fascinating.",
+        "bullets": [
+          "What the building is and where it is located",
+          "What it looks like and when it was built",
+          "What it is used for today",
+          "And explain why you find this place so interesting or meaningful."
+        ]
+      },
+      "part3_questions": [
+        "Should cities spend taxpayer money restoring old buildings instead of constructing modern housing?",
+        "How can museums make history more engaging for younger generations?",
+        "Do you think we genuinely learn from historical mistakes?",
+        "What is the best way to balance heritage preservation with urban development?"
+      ],
+      "sample_expressions": [
+        "architectural masterpiece",
+        "steeped in history",
+        "preserve cultural heritage",
+        "stand the test of time"
+      ]
+    },
+    {
+      "id": "communication-social",
+      "title": "Communication & Social Media",
+      "title_zh": "人际沟通与社交媒体",
+      "category": "Society",
+      "difficulty": "Band 6.5–8.0",
+      "part1_questions": [
+        "Do you prefer texting, voice messages, or phone calls?",
+        "Which social media platforms do you use most often?",
+        "Do you enjoy talking to strangers or are you more reserved?",
+        "How quickly do you usually reply to messages?",
+        "Do you think emojis help make online communication clearer?",
+        "Have you ever made a good friend through the internet?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe an interesting or meaningful conversation you had with someone.",
+        "bullets": [
+          "Who you spoke with",
+          "Where and when the conversation took place",
+          "What you talked about",
+          "And explain why this conversation was meaningful to you."
+        ]
+      },
+      "part3_questions": [
+        "Has instant messaging improved or harmed the quality of human communication?",
+        "What makes someone a truly persuasive public speaker?",
+        "Why do misunderstandings happen so easily in written messages compared to face-to-face talks?",
+        "How important is active listening in building trust at work and in personal life?"
+      ],
+      "sample_expressions": [
+        "active listening",
+        "lost in translation",
+        "meaningful face-to-face interaction",
+        "build genuine rapport"
+      ]
+    },
+    {
+      "id": "decision-challenges",
+      "title": "Decisions, Challenges & Growth",
+      "title_zh": "重要决定与克服挑战",
+      "category": "Experiences",
+      "difficulty": "Band 7.0–8.5",
+      "part1_questions": [
+        "Are you good at making quick decisions, or do you take your time?",
+        "What kind of small daily decisions do you find most annoying?",
+        "Do you usually ask others for advice before making a big choice?",
+        "How do you react when plans change unexpectedly?",
+        "Do you enjoy taking calculated risks?",
+        "Have you ever changed your mind about an important decision?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe a difficult decision you made that turned out to have a positive result.",
+        "bullets": [
+          "What the decision was",
+          "Why it was difficult to make",
+          "How you weighed the pros and cons",
+          "And explain why you are glad you made that choice."
+        ]
+      },
+      "part3_questions": [
+        "Why do people sometimes suffer from 'decision fatigue' in modern life?",
+        "At what age should young people be allowed to make major life decisions independently?",
+        "How do experienced leaders make tough calls under high pressure?",
+        "Do you think people regret the things they did or the things they didn't do more?"
+      ],
+      "sample_expressions": [
+        "weigh the pros and cons",
+        "step out of my comfort zone",
+        "a turning point",
+        "in hindsight"
+      ]
+    },
+    {
+      "id": "hobbies-leisure",
+      "title": "Hobbies, Crafts & Leisure",
+      "title_zh": "兴趣爱好与休闲娱乐",
+      "category": "Daily Life",
+      "difficulty": "Band 6.0–7.5",
+      "part1_questions": [
+        "What do you like doing in your spare time?",
+        "Did you have a hobby as a child that you still enjoy today?",
+        "Do you prefer indoor hobbies or outdoor activities?",
+        "Is there a new hobby you would love to pick up this year?",
+        "Do you think having a hobby is important for adults?",
+        "Do you like doing creative activities with your hands?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe a hobby or leisure activity you enjoy doing in your free time.",
+        "bullets": [
+          "What the activity is",
+          "When and how you got into it",
+          "How often you do it and with whom",
+          "And explain why this hobby brings you joy and relaxation."
+        ]
+      },
+      "part3_questions": [
+        "Why do some hobbies become very expensive while others cost almost nothing?",
+        "Do you think turning a hobby into a full-time career ruins the fun of it?",
+        "How have people's leisure activities changed over the last fifty years?",
+        "Why is it important for retirees to stay engaged with hobbies and social clubs?"
+      ],
+      "sample_expressions": [
+        "pick up a new hobby",
+        "unwind and recharge",
+        "turn a passion into a profession",
+        "quality downtime"
+      ]
+    },
+    {
+      "id": "nature-animals",
+      "title": "Nature, Wildlife & Pets",
+      "title_zh": "自然生态与宠物陪伴",
+      "category": "Environment",
+      "difficulty": "Band 6.0–7.5",
+      "part1_questions": [
+        "Do you like animals, and have you ever kept a pet?",
+        "What is the most popular pet in your country?",
+        "Do you enjoy visiting zoos or wildlife parks?",
+        "Do you like taking photos of nature and scenery?",
+        "Have you ever grown plants or flowers at home?",
+        "Do you prefer the mountains or the seaside?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe a memorable encounter you had with nature or a wild animal.",
+        "bullets": [
+          "Where and when it happened",
+          "What you saw or experienced",
+          "Who you were with at the time",
+          "And explain how this experience made you feel."
+        ]
+      },
+      "part3_questions": [
+        "Do you think zoos still serve an ethical and educational purpose today?",
+        "Why are more urban residents choosing to adopt pets nowadays?",
+        "What measures are most effective for protecting endangered species?",
+        "How does spending time in natural environments benefit mental health?"
+      ],
+      "sample_expressions": [
+        "reconnect with nature",
+        "biodiversity conservation",
+        "unconditional companionship",
+        "breathtaking scenery"
+      ]
+    },
+    {
+      "id": "free-conversation",
+      "title": "Free Topic & Daily Fluency Warm-up",
+      "title_zh": "自由话题 / 每日口语热身",
+      "category": "Free Talk",
+      "difficulty": "All Bands",
+      "part1_questions": [
+        "What has been the highlight of your week so far?",
+        "Is there a movie, book, or podcast you've enjoyed recently?",
+        "What is one goal you are currently working toward?",
+        "If you had an unexpected free afternoon today, how would you spend it?"
+      ],
+      "part2_cue_card": {
+        "prompt": "Describe an interesting idea or conversation you encountered recently.",
+        "bullets": [
+          "What the topic was about",
+          "Where and how you came across it",
+          "Why it caught your attention",
+          "And explain how it changed or reinforced your perspective."
+        ]
+      },
+      "part3_questions": [
+        "Why is practicing spontaneous speaking so important for language learners?",
+        "How does learning a second language influence the way a person thinks?"
+      ],
+      "sample_expressions": [
+        "spark my curiosity",
+        "think on one's feet",
+        "natural conversational flow"
+      ]
+    }
+  ]
+}
